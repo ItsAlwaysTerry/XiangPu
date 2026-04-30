@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "p001",
+    "name": "老山檀香盘香",
+    "price": 68,
+    "image": "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=600&q=80",
+    "description": "天然老山檀香，清雅沉稳，单盘约 4 小时。",
+    "category": "香烛",
+    "stock": 99,
+    "is_on_sale": true,
+    "create_time": 1712768400000,
+    "update_time": 1712768400000
+  },
+  {
+    "_id": "p002",
+    "name": "手作烫金斗烛",
+    "price": 45,
+    "image": "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80",
+    "description": "红烛一对，烫金纹样，适合祭祀与礼佛。",
+    "category": "香烛",
+    "stock": 80,
+    "is_on_sale": true,
+    "create_time": 1712768400000,
+    "update_time": 1712768400000
+  },
+  {
+    "_id": "p003",
+    "name": "祈福祭祀大礼包",
+    "price": 199,
+    "image": "https://images.unsplash.com/photo-1602523067039-e04f8f0f7a2f?auto=format&fit=crop&w=600&q=80",
+    "description": "包含檀香、金纸、红烛和常用纸品，一站式备齐。",
+    "category": "祭祀套餐",
+    "stock": 36,
+    "is_on_sale": true,
+    "create_time": 1712768400000,
+    "update_time": 1712768400000
+  }
+]

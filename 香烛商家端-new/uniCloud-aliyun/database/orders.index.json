@@ -1,0 +1,31 @@
+[
+  {
+    "IndexName": "create_time_desc",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  },
+  {
+    "IndexName": "status_create_time",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "status", "Direction": "1" },
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  },
+  {
+    "IndexName": "_openid_create_time",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "_openid", "Direction": "1" },
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

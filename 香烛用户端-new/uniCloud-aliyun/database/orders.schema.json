@@ -1,0 +1,52 @@
+{
+  "bsonType": "object",
+  "required": [
+    "_openid",
+    "order_no",
+    "items",
+    "total_price",
+    "delivery_type",
+    "status"
+  ],
+  "permission": {
+    "read": "doc._openid == auth.uid",
+    "create": "doc._openid == auth.uid",
+    "update": "doc._openid == auth.uid",
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string"
+    },
+    "_openid": {
+      "bsonType": "string"
+    },
+    "order_no": {
+      "bsonType": "string"
+    },
+    "items": {
+      "bsonType": "array"
+    },
+    "total_price": {
+      "bsonType": "number"
+    },
+    "delivery_type": {
+      "bsonType": "string"
+    },
+    "address": {
+      "bsonType": "object"
+    },
+    "status": {
+      "bsonType": "string"
+    },
+    "remark": {
+      "bsonType": "string"
+    },
+    "create_time": {
+      "bsonType": "timestamp"
+    },
+    "update_time": {
+      "bsonType": "timestamp"
+    }
+  }
+}

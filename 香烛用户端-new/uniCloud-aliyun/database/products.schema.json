@@ -1,0 +1,46 @@
+{
+  "bsonType": "object",
+  "required": [
+    "name",
+    "price",
+    "category"
+  ],
+  "permission": {
+    "read": true,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string"
+    },
+    "name": {
+      "bsonType": "string"
+    },
+    "price": {
+      "bsonType": "number"
+    },
+    "image": {
+      "bsonType": "string"
+    },
+    "description": {
+      "bsonType": "string"
+    },
+    "category": {
+      "bsonType": "string"
+    },
+    "stock": {
+      "bsonType": "number"
+    },
+    "is_on_sale": {
+      "bsonType": "bool"
+    },
+    "create_time": {
+      "bsonType": "timestamp"
+    },
+    "update_time": {
+      "bsonType": "timestamp"
+    }
+  }
+}

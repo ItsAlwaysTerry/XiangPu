@@ -1,0 +1,34 @@
+[
+  {
+    "IndexName": "sort_create_time",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "sort", "Direction": "1" },
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  },
+  {
+    "IndexName": "category_sort_create_time",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "category", "Direction": "1" },
+        { "Name": "sort", "Direction": "1" },
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  },
+  {
+    "IndexName": "sale_sort_create_time",
+    "MgoKeySchema": {
+      "MgoIndexKeys": [
+        { "Name": "is_on_sale", "Direction": "1" },
+        { "Name": "sort", "Direction": "1" },
+        { "Name": "create_time", "Direction": "-1" }
+      ],
+      "MgoIsUnique": false
+    }
+  }
+]

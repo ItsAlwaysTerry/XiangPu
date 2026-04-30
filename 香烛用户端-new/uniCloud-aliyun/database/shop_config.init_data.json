@@ -1,0 +1,15 @@
+[
+  {
+    "_id": "default",
+    "shop_name": "墨香阁",
+    "notice": "本店提供同城配送，货到付款，1-2 天内送达。",
+    "business_hours": "08:00 - 20:00",
+    "is_open": true,
+    "center_lat": 30.27415,
+    "center_lng": 120.15515,
+    "delivery_radius_km": 10,
+    "contact_phone": "138-0000-1234",
+    "create_time": 1712768400000,
+    "update_time": 1712768400000
+  }
+]

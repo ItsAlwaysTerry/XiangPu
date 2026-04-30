@@ -1,0 +1,44 @@
+{
+  "bsonType": "object",
+  "permission": {
+    "read": true,
+    "create": false,
+    "update": false,
+    "delete": false
+  },
+  "properties": {
+    "_id": {
+      "bsonType": "string"
+    },
+    "shop_name": {
+      "bsonType": "string"
+    },
+    "notice": {
+      "bsonType": "string"
+    },
+    "business_hours": {
+      "bsonType": "string"
+    },
+    "is_open": {
+      "bsonType": "bool"
+    },
+    "center_lat": {
+      "bsonType": "number"
+    },
+    "center_lng": {
+      "bsonType": "number"
+    },
+    "delivery_radius_km": {
+      "bsonType": "number"
+    },
+    "contact_phone": {
+      "bsonType": "string"
+    },
+    "create_time": {
+      "bsonType": "timestamp"
+    },
+    "update_time": {
+      "bsonType": "timestamp"
+    }
+  }
+}

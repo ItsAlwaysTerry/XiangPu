@@ -1,0 +1,145 @@
+{
+  "products": {
+    "data": [
+      {
+        "_id": "p001",
+        "name": "老山檀香盘香",
+        "price": 68,
+        "image": "https://images.unsplash.com/photo-1602928321679-560bb453f190?auto=format&fit=crop&w=600&q=80",
+        "description": "天然老山檀香，清雅沉稳，单盘约 4 小时。",
+        "category": "香烛",
+        "stock": 99,
+        "is_on_sale": true,
+        "create_time": 1712768400000,
+        "update_time": 1712768400000
+      },
+      {
+        "_id": "p002",
+        "name": "手作烫金斗烛",
+        "price": 45,
+        "image": "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=600&q=80",
+        "description": "红烛一对，烫金纹样，适合祭祀与礼佛。",
+        "category": "香烛",
+        "stock": 80,
+        "is_on_sale": true,
+        "create_time": 1712768400000,
+        "update_time": 1712768400000
+      },
+      {
+        "_id": "p003",
+        "name": "祈福祭祀大礼包",
+        "price": 199,
+        "image": "https://images.unsplash.com/photo-1602523067039-e04f8f0f7a2f?auto=format&fit=crop&w=600&q=80",
+        "description": "包含檀香、金纸、红烛和常用纸品，一站式备齐。",
+        "category": "祭祀套餐",
+        "stock": 36,
+        "is_on_sale": true,
+        "create_time": 1712768400000,
+        "update_time": 1712768400000
+      }
+    ],
+    "schema": {
+      "bsonType": "object",
+      "required": ["name", "price", "category"],
+      "permission": {
+        "read": true,
+        "create": false,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": { "bsonType": "string" },
+        "name": { "bsonType": "string" },
+        "price": { "bsonType": "number" },
+        "image": { "bsonType": "string" },
+        "detail_images": { "bsonType": "array" },
+        "description": { "bsonType": "string" },
+        "category": { "bsonType": "string" },
+        "stock": { "bsonType": "number" },
+        "is_on_sale": { "bsonType": "bool" },
+        "is_featured": { "bsonType": "bool" },
+        "featured_sort": { "bsonType": "number" },
+        "sort": { "bsonType": "number" },
+        "create_time": { "bsonType": "timestamp" },
+        "update_time": { "bsonType": "timestamp" }
+      }
+    },
+    "index": [
+      { "IndexName": "category", "MgoKeySchema": { "MgoIndexKeys": [{ "Name": "category", "Direction": "1" }], "MgoIsUnique": false } }
+    ]
+  },
+  "orders": {
+    "data": [],
+    "schema": {
+      "bsonType": "object",
+      "required": ["_openid", "order_no", "items", "total_price", "delivery_type", "status"],
+      "permission": {
+        "read": "doc._openid == auth.uid",
+        "create": "doc._openid == auth.uid",
+        "update": "doc._openid == auth.uid",
+        "delete": false
+      },
+      "properties": {
+        "_id": { "bsonType": "string" },
+        "_openid": { "bsonType": "string" },
+        "order_no": { "bsonType": "string" },
+        "items": { "bsonType": "array" },
+        "total_price": { "bsonType": "number" },
+        "delivery_type": { "bsonType": "string" },
+        "address": { "bsonType": "object" },
+        "status": { "bsonType": "string" },
+        "remark": { "bsonType": "string" },
+        "create_time": { "bsonType": "timestamp" },
+        "update_time": { "bsonType": "timestamp" }
+      }
+    },
+    "index": [
+      { "IndexName": "_openid", "MgoKeySchema": { "MgoIndexKeys": [{ "Name": "_openid", "Direction": "1" }], "MgoIsUnique": false } },
+      { "IndexName": "status", "MgoKeySchema": { "MgoIndexKeys": [{ "Name": "status", "Direction": "1" }], "MgoIsUnique": false } }
+    ]
+  },
+  "shop_config": {
+    "data": [
+      {
+        "_id": "default",
+        "shop_name": "墨香阁",
+        "notice": "本店提供同城配送，货到付款，1-2 天内送达。",
+        "business_hours": "08:00 - 20:00",
+        "is_open": true,
+        "center_lat": 30.27415,
+        "center_lng": 120.15515,
+        "delivery_radius_km": 10,
+        "contact_phone": "138-0000-1234",
+        "create_time": 1712768400000,
+        "update_time": 1712768400000
+      }
+    ],
+    "schema": {
+      "bsonType": "object",
+      "permission": {
+        "read": true,
+        "create": false,
+        "update": false,
+        "delete": false
+      },
+      "properties": {
+        "_id": { "bsonType": "string" },
+        "shop_name": { "bsonType": "string" },
+        "notice": { "bsonType": "string" },
+        "business_hours": { "bsonType": "string" },
+        "is_open": { "bsonType": "bool" },
+        "center_lat": { "bsonType": "number" },
+        "center_lng": { "bsonType": "number" },
+        "delivery_radius_km": { "bsonType": "number" },
+        "contact_phone": { "bsonType": "string" },
+        "hero_kicker": { "bsonType": "string" },
+        "hero_title": { "bsonType": "string" },
+        "hero_image": { "bsonType": "string" },
+        "categories": { "bsonType": "array" },
+        "create_time": { "bsonType": "timestamp" },
+        "update_time": { "bsonType": "timestamp" }
+      }
+    },
+    "index": []
+  }
+}

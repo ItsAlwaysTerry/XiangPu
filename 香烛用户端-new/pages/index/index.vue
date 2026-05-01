@@ -8,7 +8,7 @@
 
     <view class="content">
       <view class="banner">
-        <image class="banner-img" :src="shop.hero_image" mode="aspectFill" />
+        <image v-if="heroImage" class="banner-img" :src="heroImage" mode="aspectFill" />
         <view class="banner-mask">
           <text class="banner-kicker">{{ shop.hero_kicker }}</text>
           <text class="banner-title">{{ shop.hero_title }}</text>
@@ -63,16 +63,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { categories as fallbackCategories, fallbackShop } from '../../common/config.js'
 import { fetchProducts, fetchShopConfig } from '../../common/api.js'
 import { addToCart } from '../../common/cart.js'
 import FloatingCart from '../../components/floating-cart/floating-cart.vue'
 
-const shop = ref(fallbackShop)
+const shop = ref({ ...fallbackShop, hero_image: '' })
 const products = ref([])
 const categories = ref(fallbackCategories)
+const heroImage = computed(() => {
+  const image = String(shop.value.hero_image || '')
+  return image && image !== '/static/logo.png' ? image : ''
+})
 
 onShow(async () => {
   shop.value = await fetchShopConfig()
@@ -144,6 +148,7 @@ function money(value) {
   box-sizing: border-box;
   margin-top: 12rpx;
   border-radius: 48rpx;
+  background: linear-gradient(135deg, #5f2a23 0%, #9e2016 54%, #d7a24a 100%);
   box-shadow: 0 20rpx 52rpx rgba(30, 27, 19, 0.06);
 }
 

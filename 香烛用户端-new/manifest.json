@@ -55,6 +55,7 @@
             "urlCheck" : false,
             "minified" : true
         },
+        "lazyCodeLoading" : "requiredComponents",
         "usingComponents" : true,
         "requiredPrivateInfos" : [ "chooseLocation" ],
         "permission" : {

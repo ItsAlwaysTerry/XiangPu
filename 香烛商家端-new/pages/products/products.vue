@@ -229,11 +229,7 @@ function parsePrice(value) {
 }
 
 async function uploadMainImage() {
-  const image = await chooseAndUploadImage('products/main', {
-    onPreview: (tempFilePath) => {
-      form.image = tempFilePath
-    }
-  })
+  const image = await chooseAndUploadImage('products/main')
   if (image) form.image = image
 }
 

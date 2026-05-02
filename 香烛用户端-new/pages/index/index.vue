@@ -24,10 +24,10 @@
             class="category-item"
             @tap="goProducts(category.name)"
           >
-            <view class="category-icon" :class="{ active: category.name === categories[0].name }">
+            <view class="category-icon" :class="{ active: category.name === firstCategoryName }">
               <text>{{ category.icon }}</text>
             </view>
-            <text class="category-name" :class="{ active: category.name === categories[0].name }">{{ category.name }}</text>
+            <text class="category-name" :class="{ active: category.name === firstCategoryName }">{{ category.name }}</text>
           </view>
         </view>
       </scroll-view>
@@ -73,20 +73,31 @@ import FloatingCart from '../../components/floating-cart/floating-cart.vue'
 const shop = ref({ ...fallbackShop, hero_image: '' })
 const products = ref([])
 const categories = ref(fallbackCategories)
+const firstCategoryName = computed(() => categories.value[0] ? categories.value[0].name : '')
 const heroImage = computed(() => {
   const image = String(shop.value.hero_image || '')
   return image && image !== '/static/logo.png' ? image : ''
 })
 
 onShow(async () => {
-  shop.value = await fetchShopConfig()
-  categories.value = normalizeCategories(shop.value.categories).slice(0, 5)
-  const allProducts = await fetchProducts({ is_on_sale: true })
-  const featured = allProducts
-    .filter((product) => product.is_featured)
-    .sort((a, b) => Number(a.featured_sort || 0) - Number(b.featured_sort || 0))
-  products.value = (featured.length ? featured : allProducts).slice(0, 6)
-  uni.$emit('cart-updated')
+  try {
+    const config = await fetchShopConfig()
+    shop.value = { ...fallbackShop, ...config }
+    categories.value = normalizeCategories(shop.value.categories).slice(0, 5)
+    const allProducts = await fetchProducts({ is_on_sale: true })
+    const sourceProducts = Array.isArray(allProducts) ? allProducts : []
+    const featured = sourceProducts
+      .filter((product) => product.is_featured)
+      .sort((a, b) => Number(a.featured_sort || 0) - Number(b.featured_sort || 0))
+    products.value = (featured.length ? featured : sourceProducts).slice(0, 6)
+  } catch (error) {
+    console.warn('首页数据加载失败，使用默认内容', error)
+    shop.value = { ...fallbackShop, hero_image: '' }
+    categories.value = fallbackCategories
+    products.value = []
+  } finally {
+    uni.$emit('cart-updated')
+  }
 })
 
 function add(product) {

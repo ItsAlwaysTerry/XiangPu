@@ -99,7 +99,9 @@ function money(value) {
 
 <style scoped lang="scss">
 .detail-page {
-  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: #fff8ef;
 }
 
@@ -115,7 +117,7 @@ function money(value) {
   min-height: 112rpx;
   padding: 48rpx 28rpx 16rpx;
   background: rgba(255, 248, 239, 0.92);
-  backdrop-filter: blur(18px);
+
 }
 
 .back-btn {
@@ -137,9 +139,11 @@ function money(value) {
 }
 
 .detail-body {
-  height: 100vh;
-  padding-top: 112rpx;
-  padding-bottom: 190rpx;
+  position: absolute;
+  top: 176rpx; /* detail-nav 的高度 */
+  left: 0;
+  right: 0;
+  bottom: calc(136rpx + env(safe-area-inset-bottom)); /* detail-bar 的高度 */
 }
 
 .hero {
@@ -287,7 +291,7 @@ function money(value) {
   gap: 18rpx;
   padding: 22rpx 28rpx calc(28rpx + env(safe-area-inset-bottom));
   background: rgba(251, 243, 228, 0.96);
-  backdrop-filter: blur(20px);
+
   border-radius: 38rpx 38rpx 0 0;
 }
 

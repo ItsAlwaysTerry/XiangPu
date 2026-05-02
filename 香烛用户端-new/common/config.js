@@ -1,3 +1,5 @@
+export const ALL_PRODUCTS_CATEGORY_NAME = '所有商品'
+
 export const categories = [
   { name: '祭祀套装', icon: '祭', sort: 1, is_enabled: true, description: '礼敬先祖，传递思念，精选传统祭祀组合' },
   { name: '香烛', icon: '香', sort: 2, is_enabled: true, description: '檀香、沉香、斗烛与日常礼佛用品' },
